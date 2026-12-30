@@ -1,0 +1,5 @@
+TRANSACTION SUMMARY REPORT
+==========================
+Total Transactions: 7
+Total Transaction Amount: 575000.00
+Average Transaction Amount: 82142.86
