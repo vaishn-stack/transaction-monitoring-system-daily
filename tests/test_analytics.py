@@ -1,6 +1,6 @@
 
 import pandas as pd
-
+from analytics.account_analyzer import analyze_historical_average
 from analytics.risk_scorer import (
     calculate_risk_score,
     classify_risk,
@@ -159,3 +159,82 @@ def test_empty_account_analysis():
     )
 
     assert result.empty
+
+def test_historical_average_detects_abnormal_transaction():
+
+    import pandas as pd
+    from analytics.account_analyzer import analyze_historical_average
+
+    df = pd.DataFrame({
+        "transaction_id": ["T001", "T002", "T003"],
+        "account_id": ["A101", "A101", "A101"],
+        "amount": [5000, 6000, 20000],
+        "timestamp": pd.to_datetime([
+            "2026-12-25 10:00:00",
+            "2026-12-25 11:00:00",
+            "2026-12-25 12:00:00"
+        ])
+    })
+
+    result = analyze_historical_average(df)
+
+    assert result.iloc[2]["historical_average"] == 5500
+    assert result.iloc[2]["historical_anomaly"] == True
+
+
+def test_historical_average_normal_transaction():
+
+    import pandas as pd
+    from analytics.account_analyzer import analyze_historical_average
+
+    df = pd.DataFrame({
+        "transaction_id": ["T001", "T002", "T003"],
+        "account_id": ["A101", "A101", "A101"],
+        "amount": [5000, 6000, 7000],
+        "timestamp": pd.to_datetime([
+            "2026-12-25 10:00:00",
+            "2026-12-25 11:00:00",
+            "2026-12-25 12:00:00"
+        ])
+    })
+
+    result = analyze_historical_average(df)
+
+    assert result.iloc[2]["historical_anomaly"] == False
+
+
+def test_historical_average_separate_accounts():
+
+    import pandas as pd
+    from analytics.account_analyzer import analyze_historical_average
+
+    df = pd.DataFrame({
+        "transaction_id": [
+            "T001", "T002", "T003",
+            "T004", "T005", "T006"
+        ],
+        "account_id": [
+            "A101", "A101", "A101",
+            "A102", "A102", "A102"
+        ],
+        "amount": [
+            5000, 6000, 20000,
+            1000, 1200, 1500
+        ],
+        "timestamp": pd.to_datetime([
+            "2026-12-25 10:00:00",
+            "2026-12-25 11:00:00",
+            "2026-12-25 12:00:00",
+            "2026-12-25 10:00:00",
+            "2026-12-25 11:00:00",
+            "2026-12-25 12:00:00"
+        ])
+    })
+
+    result = analyze_historical_average(df)
+
+    a101 = result[result["account_id"] == "A101"]
+    a102 = result[result["account_id"] == "A102"]
+
+    assert a101.iloc[2]["historical_anomaly"] == True
+    assert a102.iloc[2]["historical_anomaly"] == False

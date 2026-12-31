@@ -7,6 +7,9 @@ from detection.unusual_time_detector import detect_unusual_time
 from detection.frequency_detector import detect_frequency_increase
 from detection.location_detector import detect_location_change
 from detection.fraud_engine import run_fraud_detection
+from detection.failed_transaction_detector import (
+    detect_multiple_failed_transactions
+)
 
 
 def create_test_data(
@@ -121,3 +124,51 @@ def test_fraud_engine_returns_dataframe():
     assert isinstance(alerts, pd.DataFrame)
     assert "rule_name" in alerts.columns
     assert len(alerts) >= 1
+
+def test_multiple_failed_transactions_detection():
+
+    df = create_test_data(
+        count=3,
+        account_id="A101"
+    )
+
+    df["status"] = ["Failed", "Failed", "Failed"]
+
+    alerts = detect_multiple_failed_transactions(df)
+
+    assert len(alerts) == 1
+    assert alerts[0]["rule_name"] == "MULTIPLE_FAILED_TRANSACTIONS"
+    assert alerts[0]["risk_level"] == "HIGH"
+
+
+def test_less_than_three_failed_transactions():
+
+    df = create_test_data(
+        count=2,
+        account_id="A101"
+    )
+
+    df["status"] = ["Failed", "Failed"]
+
+    alerts = detect_multiple_failed_transactions(df)
+
+    assert len(alerts) == 0
+
+
+def test_success_transactions_not_counted_as_failed():
+
+    df = create_test_data(
+        count=4,
+        account_id="A101"
+    )
+
+    df["status"] = [
+        "Failed",
+        "Success",
+        "Failed",
+        "Success"
+    ]
+
+    alerts = detect_multiple_failed_transactions(df)
+
+    assert len(alerts) == 0

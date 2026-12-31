@@ -6,7 +6,9 @@ from detection.repeated_amount_detector import detect_repeated_amount
 from detection.unusual_time_detector import detect_unusual_time
 from detection.frequency_detector import detect_frequency_increase
 from detection.location_detector import detect_location_change
-
+from detection.failed_transaction_detector import (
+    detect_multiple_failed_transactions
+)
 
 ALERT_COLUMNS = [
     "transaction_id",
@@ -49,6 +51,9 @@ def run_fraud_detection(df):
     all_alerts.extend(detect_unusual_time(df))
     all_alerts.extend(detect_frequency_increase(df))
     all_alerts.extend(detect_location_change(df))
+    all_alerts.extend(
+    detect_multiple_failed_transactions(df)
+)
 
     alerts_df = pd.DataFrame(
         all_alerts,

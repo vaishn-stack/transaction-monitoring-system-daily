@@ -1,0 +1,12 @@
+[
+    {
+        "transaction_id":"T005",
+        "account_id":"A105",
+        "amount":500000.0,
+        "timestamp":"2026-12-25 10:20:00",
+        "location":"Mumbai",
+        "rule_name":"HIGH_VALUE_TRANSACTION",
+        "risk_level":"HIGH",
+        "description":"Transaction amount exceeds 100000"
+    }
+]

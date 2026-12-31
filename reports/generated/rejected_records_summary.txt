@@ -1,0 +1,10 @@
+REJECTED RECORDS REPORT
+=======================
+
+Total Rejected Records: 10
+
+Rejection Reasons:
+Missing Account ID: 4
+Duplicate Transaction ID: 2
+Invalid Amount: 2
+Invalid Timestamp: 2

@@ -1,0 +1,93 @@
+[
+    {
+        "account_id":"A104",
+        "total_transactions":1,
+        "total_amount":15000.0,
+        "average_amount":15000.0,
+        "failed_transactions":1,
+        "total_alerts":0,
+        "high_risk_transactions":0,
+        "maximum_risk_score":20,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    },
+    {
+        "account_id":"A105",
+        "total_transactions":1,
+        "total_amount":500000.0,
+        "average_amount":500000.0,
+        "failed_transactions":0,
+        "total_alerts":1,
+        "high_risk_transactions":0,
+        "maximum_risk_score":20,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    },
+    {
+        "account_id":"A101",
+        "total_transactions":1,
+        "total_amount":5000.0,
+        "average_amount":5000.0,
+        "failed_transactions":0,
+        "total_alerts":0,
+        "high_risk_transactions":0,
+        "maximum_risk_score":0,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    },
+    {
+        "account_id":"A103",
+        "total_transactions":1,
+        "total_amount":25000.0,
+        "average_amount":25000.0,
+        "failed_transactions":0,
+        "total_alerts":0,
+        "high_risk_transactions":0,
+        "maximum_risk_score":0,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    },
+    {
+        "account_id":"A102",
+        "total_transactions":1,
+        "total_amount":10000.0,
+        "average_amount":10000.0,
+        "failed_transactions":0,
+        "total_alerts":0,
+        "high_risk_transactions":0,
+        "maximum_risk_score":0,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    },
+    {
+        "account_id":"A201",
+        "total_transactions":1,
+        "total_amount":5000.0,
+        "average_amount":5000.0,
+        "failed_transactions":0,
+        "total_alerts":0,
+        "high_risk_transactions":0,
+        "maximum_risk_score":0,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    },
+    {
+        "account_id":"A202",
+        "total_transactions":1,
+        "total_amount":15000.0,
+        "average_amount":15000.0,
+        "failed_transactions":0,
+        "total_alerts":0,
+        "high_risk_transactions":0,
+        "maximum_risk_score":0,
+        "historical_anomalies":0,
+        "average_historical_amount":null,
+        "account_risk_level":"Low Risk"
+    }
+]

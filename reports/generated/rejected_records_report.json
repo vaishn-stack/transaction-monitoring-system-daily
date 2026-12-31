@@ -1,0 +1,112 @@
+[
+    {
+        "transaction_id": "T006",
+        "account_id": null,
+        "amount": 2000,
+        "timestamp": "2026-12-25 10:25:00",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Missing Account ID",
+        "source_row": 6
+    },
+    {
+        "transaction_id": "T002",
+        "account_id": "A102",
+        "amount": 10000,
+        "timestamp": "2026-12-25 10:05:00",
+        "transaction_type": "NEFT",
+        "status": "Success",
+        "location": "Mumbai",
+        "rejection_reason": "Duplicate Transaction ID",
+        "source_row": 7
+    },
+    {
+        "transaction_id": "T008",
+        "account_id": "A108",
+        "amount": -500,
+        "timestamp": "2026-12-25 10:30:00",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Invalid Amount",
+        "source_row": 8
+    },
+    {
+        "transaction_id": "T009",
+        "account_id": "A109",
+        "amount": 7000,
+        "timestamp": "invalid-date",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Invalid Timestamp",
+        "source_row": 9
+    },
+    {
+        "transaction_id": "J003",
+        "account_id": null,
+        "amount": 2000,
+        "timestamp": "2026-12-25 11:10:00",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Missing Account ID",
+        "source_row": 3
+    },
+    {
+        "transaction_id": "T006",
+        "account_id": null,
+        "amount": 2000,
+        "timestamp": "2026-12-25 10:25:00",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Missing Account ID",
+        "source_row": 6
+    },
+    {
+        "transaction_id": "T002",
+        "account_id": "A102",
+        "amount": 10000,
+        "timestamp": "2026-12-25 10:05:00",
+        "transaction_type": "NEFT",
+        "status": "Success",
+        "location": "Mumbai",
+        "rejection_reason": "Duplicate Transaction ID",
+        "source_row": 7
+    },
+    {
+        "transaction_id": "T008",
+        "account_id": "A108",
+        "amount": -500,
+        "timestamp": "2026-12-25 10:30:00",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Invalid Amount",
+        "source_row": 8
+    },
+    {
+        "transaction_id": "T009",
+        "account_id": "A109",
+        "amount": 7000,
+        "timestamp": "invalid-date",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Invalid Timestamp",
+        "source_row": 9
+    },
+    {
+        "transaction_id": "J003",
+        "account_id": null,
+        "amount": 2000,
+        "timestamp": "2026-12-25 11:10:00",
+        "transaction_type": "UPI",
+        "status": "Success",
+        "location": "Pune",
+        "rejection_reason": "Missing Account ID",
+        "source_row": 3
+    }
+]
